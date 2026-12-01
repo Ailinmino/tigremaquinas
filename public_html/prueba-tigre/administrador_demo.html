@@ -1,0 +1,158 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tigre | Administrador de catálogo - Demo</title><style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#17302d;background:#edf2ef}*{box-sizing:border-box}body{margin:0}header{background:#143e38;color:white;padding:20px max(18px,calc((100vw - 1100px)/2))}header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#d4e5e1}main{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:280px 1fr;gap:18px}section,.sidebar{background:white;border-radius:12px;padding:20px;box-shadow:0 2px 12px #0001}h2{font-size:19px;margin:0 0 15px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #b8c9c2;border-radius:7px;font:inherit}textarea{min-height:95px}button,.link{display:inline-block;border:0;border-radius:7px;padding:11px 14px;cursor:pointer;background:#126b55;color:white;font-weight:700;text-decoration:none;margin:5px 5px 5px 0}button.secondary{background:#e7f0eb;color:#19483c}button.danger{background:#9c3737}button:disabled{opacity:.5;cursor:not-allowed}.model{display:block;width:100%;text-align:left;background:#f0f5f2;color:#17302d;margin:7px 0}.model.active{outline:2px solid #18805f}.hint{font-size:13px;color:#576e66;line-height:1.5}.alert{background:#fff4da;border-left:4px solid #bd8d24;padding:12px;border-radius:5px;margin-bottom:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{width:100%;max-height:240px;object-fit:contain;background:#f3f5f4;border-radius:8px;margin-top:10px}.pill{font-size:12px;background:#e7f0eb;padding:5px 8px;border-radius:20px}.status{padding:8px;color:#22654d;font-weight:bold;min-height:34px}.topactions{display:flex;flex-wrap:wrap;gap:5px}.empty{border:1px dashed #b8c9c2;padding:15px;border-radius:7px}a{color:#126b55}@media(max-width:750px){main{grid-template-columns:1fr;padding:12px}.two{grid-template-columns:1fr}header{padding:18px}}@media print{header,.sidebar,.topactions{display:none}main{display:block}}
+</style>
+<style>
+.module-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.module-nav button{background:#e7f0eb;color:#17483c}
+.module-nav button.active{background:#126b55;color:white}
+#distributorsPanel{display:none}
+.dist-card{border:1px solid #d7e5dc;padding:12px;border-radius:9px;margin:8px 0}
+.dist-card.active{border:2px solid #126b55}
+.dist-card button{margin:4px 4px 0 0}
+.dist-logo{width:120px;max-height:90px;object-fit:contain;display:block;margin:8px 0}
+</style>
+<style>
+.admin-intro{margin:18px auto 4px;max-width:1180px;padding:14px 18px;background:#edf7f1;border:1px solid #b6d5c4;border-radius:12px;color:#163f31}
+.admin-intro p{margin:5px 0 0}
+.module-nav{max-width:1180px;margin:10px auto 20px;padding:0 12px;gap:12px}
+.module-nav button{font-size:18px!important;font-weight:700!important;padding:16px 25px!important;border:2px solid #126b55!important;border-radius:12px!important;min-height:55px}
+.module-nav button.active{background:#126b55!important;color:white!important}
+#distributorsPanel{grid-template-columns:300px minmax(0,1fr)}
+#distAdd{background:#126b55;color:white;font-size:17px;font-weight:700;padding:14px;width:100%}
+@media(max-width:760px){#distributorsPanel{grid-template-columns:1fr}.module-nav button{flex:1}}
+</style></head><body><header><h1>TIGRE MÁQUINAS · Administrador</h1><p>Demostración local · No está conectado al sitio público</p></header><div class="admin-intro"><strong>¿Qué querés administrar?</strong><p>Elegí maquinaria o distribuidores. Para crear un representante nuevo, entrá en Distribuidores y pulsá «+ Nuevo distribuidor».</p></div><nav class="module-nav" aria-label="Módulos del administrador"><button type="button" class="active" id="tabMach">Maquinaria</button><button type="button" id="tabDist">Distribuidores</button></nav><main id="machineryPanel"><aside class="sidebar"><div class="alert"><b>Modo de prueba.</b> No hay cuentas ni contraseñas reales. Las autorizaciones se simulan y los cambios se guardan únicamente en este navegador.</div><h2>Maquinaria</h2><div id="models"></div><button id="add">+ Nueva máquina</button><hr><h2>Operador de prueba</h2><select id="actor"><option value="Carel">Carel (administrador)</option><option value="Pablo">Pablo (administrador)</option><option value="Colaborador">Colaborador (carga borradores)</option></select><p class="hint">Solo Carel o Pablo pueden aprobar cambios en esta demostración. La aprobación no modifica el catálogo público.</p><div class="topactions"><button class="secondary" id="export">Exportar respaldo JSON</button><label for="import" class="link">Importar respaldo JSON</label><input id="import" type="file" accept="application/json" hidden></div><p class="hint">Para pasar los cambios a otra computadora, exportá e importá el archivo JSON. Las fotografías se incluyen en ese archivo.</p><a href="index.html">Ver catálogo público actualizado B46</a></aside><section><h2 id="formtitle">Editar maquinaria</h2><div class="two"><div><label for="name">Modelo</label><input id="name" placeholder="Ej.: AERO 4"></div><div><label for="category">Categoría</label><select id="category"><option>Aireadoras</option><option>Helicoidales</option><option>Verticales</option><option>Arenadoras</option><option>Rolos</option><option>Pintalíneas</option><option>Otras máquinas</option></select></div></div><label for="description">Descripción comercial</label><textarea id="description" placeholder="Descripción real del equipo"></textarea><label for="technical">Datos técnicos</label><textarea id="technical" placeholder="Medidas, capacidad, motor y demás características verificadas"></textarea><label for="video">Enlace de video (opcional)</label><input id="video" type="url" placeholder="https://..."><label for="photo">Fotografía original (JPG, PNG o WebP)</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"><img id="photoPreview" class="preview" alt="Vista previa de la fotografía" hidden><label for="pdf">Ficha técnica PDF (opcional, en esta prueba se registra el nombre)</label><input id="pdf" type="file" accept="application/pdf"><p id="pdfname" class="hint"></p><div class="topactions"><button id="save">Guardar borrador</button><button id="approve">Aprobar (solo Carel o Pablo)</button><button class="secondary" id="reset">Revertir edición</button><button class="danger" id="delete">Eliminar borrador</button></div><div class="status" id="status" aria-live="polite"></div><hr><h2>Historial</h2><div id="history" class="hint"></div><p class="hint"><b>Importante:</b> la publicación real, los accesos seguros, el almacenamiento de fotos/PDF y la sincronización con el catálogo requieren instalar un sistema en el servidor. Esta demo no publica ni modifica index.html.</p></section></main><script>
+const KEY='tigre-admin-b45';const seed=[{id:'aero4',name:'AERO 4',category:'Aireadoras',description:'',technical:'',video:'',photo:'',pdf:'',state:'Borrador',history:[{at:'Ejemplo inicial',by:'Sistema',what:'Modelo pendiente de completar'}]}];let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}let selected=data[0]?.id||null;const $=id=>document.getElementById(id);function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('El navegador no tiene espacio suficiente para guardar la imagen. Usá una fotografía más liviana.')}}function current(){return data.find(x=>x.id===selected)}function render(){const list=$('models');list.replaceChildren();data.forEach(m=>{const b=document.createElement('button');b.className='model'+(m.id===selected?' active':'');b.textContent=m.name+' · '+m.state;b.onclick=()=>{selected=m.id;render()};list.append(b)});const m=current();if(!m){$('formtitle').textContent='Nueva maquinaria';return}$('formtitle').textContent='Editar: '+m.name;['name','category','description','technical','video'].forEach(k=>$(k).value=m[k]||'');$('photoPreview').hidden=!m.photo;if(m.photo)$('photoPreview').src=m.photo;$('pdfname').textContent=m.pdf?'PDF seleccionado: '+m.pdf:'Sin ficha PDF cargada';$('history').replaceChildren();(m.history||[]).slice().reverse().forEach(h=>{const p=document.createElement('p');p.textContent=h.at+' — '+h.by+': '+h.what;$('history').append(p)});$('approve').disabled=$('actor').value==='Colaborador';$('status').textContent='Estado: '+m.state}function snapshot(){const m=current();if(!m)return;['name','category','description','technical','video'].forEach(k=>m[k]=$(k).value.trim());if(!m.name){alert('Ingresá un nombre de modelo');return false}return true}function log(m,what){m.history=m.history||[];m.history.push({at:new Date().toLocaleString('es-UY'),by:$('actor').value,what})}function save(approve){const m=current();if(!m||!snapshot())return;if(approve&&$('actor').value==='Colaborador'){alert('Solo Carel o Pablo pueden aprobar');return}m.state=approve?'Aprobado para futura publicación':'Borrador';log(m,approve?'Aprobó cambios en la demo (NO publicados)':'Guardó borrador');persist();render()}$('save').onclick=()=>save(false);$('approve').onclick=()=>save(true);$('actor').onchange=render;$('add').onclick=()=>{const m={id:'m'+Date.now(),name:'Nuevo modelo',category:'Otras máquinas',description:'',technical:'',video:'',photo:'',pdf:'',state:'Borrador',history:[]};log(m,'Creó un nuevo modelo');data.push(m);selected=m.id;persist();render()};$('reset').onclick=render;$('delete').onclick=()=>{const m=current();if(!m||!confirm('¿Eliminar este registro de la demo?'))return;data=data.filter(x=>x.id!==selected);selected=data[0]?.id||null;persist();render()};$('photo').onchange=()=>{const f=$('photo').files[0],m=current();if(!f||!m)return;if(f.size>3e6){alert('Usá una foto de menos de 3 MB en esta prueba local');return}const reader=new FileReader();reader.onload=()=>{m.photo=reader.result;m.state='Borrador';log(m,'Reemplazó fotografía');persist();render()};reader.readAsDataURL(f)};$('pdf').onchange=()=>{const f=$('pdf').files[0],m=current();if(!f||!m)return;m.pdf=f.name;m.state='Borrador';log(m,'Registró PDF '+f.name+' (no se almacena el archivo en esta demo)');persist();render()};$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:'B45',models:data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Tigre_Respaldo_Catalogo_B45.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};$('import').onchange=async()=>{const f=$('import').files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.models))throw Error('Formato incorrecto');if(!confirm('¿Reemplazar los borradores locales con este respaldo?'))return;data=obj.models;selected=data[0]?.id||null;persist();render()}catch(e){alert('No se pudo importar: '+e.message)}};render();
+</script>
+<main id="distributorsPanel">
+<aside class="sidebar">
+<div class="alert"><b>Demo local:</b> no hay acceso real ni publicación. Los cambios quedan guardados en este navegador.</div>
+<h2>Distribuidores</h2><div id="distList"></div>
+<button id="distAdd">+ Nuevo distribuidor</button>
+<hr><h2>Operador de prueba</h2>
+<select id="distActor"><option value="Carel">Carel (administrador)</option><option value="Pablo">Pablo (administrador)</option><option value="Colaborador">Colaborador (borradores)</option></select>
+<p class="hint">Carel o Pablo pueden aprobar; los colaboradores solo preparan borradores.</p>
+<button class="secondary" id="distExport">Exportar respaldo completo JSON</button>
+<label for="distImport" class="link">Importar respaldo completo JSON</label>
+<input type="file" id="distImport" accept="application/json" hidden>
+<p class="hint">El respaldo incluye maquinaria y distribuidores. La importación solicita confirmación.</p>
+</aside>
+<section>
+<h2 id="distTitle">Editar distribuidor</h2>
+<div class="two">
+<div><label for="distName">Nombre comercial</label><input id="distName" placeholder="Nombre del distribuidor"></div>
+<div><label for="distCountry">País</label><input id="distCountry" placeholder="Argentina, Uruguay, Brasil..."></div>
+</div>
+<div class="two">
+<div><label for="distArea">Zona de cobertura</label><input id="distArea" placeholder="Provincia, departamento o región"></div>
+<div><label for="distPerson">Persona de contacto</label><input id="distPerson" placeholder="Nombre de contacto (opcional)"></div>
+</div>
+<label for="distAddress">Dirección comercial</label><input id="distAddress" placeholder="Calle, localidad, provincia">
+<div class="two">
+<div><label for="distPhone">Teléfono</label><input id="distPhone" type="tel" placeholder="+54..."></div>
+<div><label for="distWhatsapp">WhatsApp (solo dígitos con código de país)</label><input id="distWhatsapp" type="tel" placeholder="549..."></div>
+</div>
+<label for="distEmail">Correo electrónico (opcional)</label><input id="distEmail" type="email" placeholder="contacto@...">
+<label for="distNotes">Notas internas (no públicas)</label><textarea id="distNotes"></textarea>
+<label for="distLogo">Logotipo original (JPG, PNG o WebP, máximo 3 MB)</label>
+<input id="distLogo" type="file" accept="image/png,image/jpeg,image/webp">
+<img id="distLogoPreview" class="preview" hidden alt="Vista previa del logotipo original">
+<label><input id="distActive" type="checkbox" style="width:auto"> Distribuidor visible al publicar</label>
+<div class="topactions">
+<button id="distSave">Guardar borrador</button>
+<button id="distApprove">Aprobar (Carel o Pablo)</button>
+<button class="secondary" id="distRevert">Revertir edición</button>
+<button class="danger" id="distDelete">Eliminar registro</button>
+</div>
+<div class="status" id="distStatus" aria-live="polite"></div>
+<hr><h2>Historial de cambios</h2><div id="distHistory" class="hint"></div>
+<p class="hint"><b>Importante:</b> este panel aún no sincroniza ni publica cambios en la web. Las cuentas seguras, permisos reales y publicación requieren un backend en el servidor.</p>
+</section>
+</main>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const key='tigre-admin-distribuidores-b47';
+const seeds=[
+{id:'uy',name:'Tigre Máquinas Uruguay',country:'Uruguay',area:'Uruguay',person:'Carel Tissot Lucas',address:'Dionisio Coronel 1317, Vergara, Treinta y Tres, Uruguay',phone:'+598 92 458 527',whatsapp:'59892458527',email:'',notes:'Conservar el logotipo original de Tigre Uruguay.',logo:'',active:true,state:'Datos precargados · Pendiente de revisión',history:[]},
+{id:'chelala',name:'Roberto Chelala',country:'Argentina',area:'Santiago del Estero y Catamarca',person:'Roberto Chelala',address:'Dorrego 528, La Banda, Santiago del Estero, Argentina',phone:'+54 9 385 411 9782',whatsapp:'5493854119782',email:'',notes:'Conservar logotipo original rojo y negro.',logo:'',active:true,state:'Datos precargados · Pendiente de revisión',history:[]},
+{id:'centenario',name:'Agropecuaria Centenario',country:'Argentina',area:'Bahía Blanca, Buenos Aires',person:'',address:'Ruta 35 km 7,5, Bahía Blanca, Buenos Aires, Argentina',phone:'+54 9 291 463 2779',whatsapp:'',email:'',notes:'WhatsApp aún por confirmar. Conservar logotipo original verde AC.',logo:'',active:true,state:'Datos precargados · Pendiente de revisión',history:[]},
+{id:'charito',name:'Maquinarias del Atlántico (Charito)',country:'Argentina',area:'Corredor costero desde Ciudad de Buenos Aires hasta Mar del Plata y Miramar, incluyendo Pinamar y localidades intermedias',person:'Charito',address:'Av. Colón 4424, Mar del Plata, Buenos Aires, Argentina',phone:'+54 9 223 596 3430',whatsapp:'5492235963430',email:'',notes:'Logotipo original de CHARITO recuperado e incorporado.',logo:'logos/charito_original.png',active:true,state:'Datos recuperados · Logo incorporado de incorporar',history:[]}
+];
+let dist;try{dist=JSON.parse(localStorage.getItem(key))||seeds}catch(e){dist=seeds}
+const savedCharito=dist.find(x=>x.id==='charito');if(savedCharito&&!savedCharito.logo){savedCharito.logo='logos/charito_original.png';if(savedCharito.state&&savedCharito.state.includes('Logo pendiente'))savedCharito.state='Datos recuperados · Logo incorporado';try{localStorage.setItem(key,JSON.stringify(dist))}catch(e){}}
+let sel=dist[0]?.id||null;
+const fields=['name','country','area','person','address','phone','whatsapp','email','notes'];
+function current(){return dist.find(x=>x.id===sel)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(dist))}catch(e){alert('No se pudo guardar: almacenamiento insuficiente. Reducí el tamaño de la imagen.')}}
+function stamp(d,msg){d.history=d.history||[];d.history.push({at:new Date().toLocaleString('es-UY'),by:$('distActor').value,what:msg})}
+function render(){
+ $('distList').replaceChildren();
+ dist.forEach(d=>{
+ const card=document.createElement('div');card.className='dist-card'+(sel===d.id?' active':'');
+ const name=document.createElement('b');name.textContent=d.name;card.append(name);
+ const status=document.createElement('p');status.className='hint';status.textContent=d.state;card.append(status);
+ const btn=document.createElement('button');btn.className='secondary';btn.textContent='Editar';btn.onclick=()=>{sel=d.id;render()};card.append(btn);$('distList').append(card);
+ });
+ const d=current();if(!d)return;
+ $('distTitle').textContent='Editar: '+d.name;
+ fields.forEach(k=> $('dist'+k[0].toUpperCase()+k.slice(1)).value=d[k]||'');
+ $('distActive').checked=!!d.active;
+ $('distLogoPreview').hidden=!d.logo;if(d.logo)$('distLogoPreview').src=d.logo;
+ $('distHistory').replaceChildren();(d.history||[]).slice().reverse().forEach(h=>{const p=document.createElement('p');p.textContent=h.at+' — '+h.by+': '+h.what;$('distHistory').append(p)});
+ $('distApprove').disabled=$('distActor').value==='Colaborador';
+ $('distStatus').textContent='Estado: '+d.state;
+}
+function capture(){
+ const d=current();if(!d)return false;
+ fields.forEach(k=>d[k]=$('dist'+k[0].toUpperCase()+k.slice(1)).value.trim());
+ d.active=$('distActive').checked;
+ if(!d.name){alert('Ingresá el nombre del distribuidor');return false}
+ if(d.whatsapp&&!/^\d{8,16}$/.test(d.whatsapp)){alert('WhatsApp: ingresá solo números, con código de país y sin el signo +');return false}
+ return true;
+}
+function save(approved){
+ const d=current();if(!d||!capture())return;
+ if(approved&&$('distActor').value==='Colaborador'){alert('Solo Carel o Pablo pueden aprobar');return}
+ d.state=approved?'Aprobado para futura publicación':'Borrador';
+ stamp(d,approved?'Aprobó la ficha (no publicada)':'Guardó borrador');
+ persist();render();
+}
+$('distSave').onclick=()=>save(false);
+$('distApprove').onclick=()=>save(true);
+$('distActor').onchange=render;
+$('distRevert').onclick=render;
+$('distAdd').onclick=()=>{
+ const d={id:'d'+Date.now(),name:'Nuevo distribuidor',country:'',area:'',person:'',address:'',phone:'',whatsapp:'',email:'',notes:'',logo:'',active:false,state:'Borrador',history:[]};
+ stamp(d,'Creó ficha');dist.push(d);sel=d.id;persist();render()
+};
+$('distDelete').onclick=()=>{if(!confirm('¿Eliminar esta ficha local?'))return;dist=dist.filter(x=>x.id!==sel);sel=dist[0]?.id||null;persist();render()};
+$('distLogo').onchange=()=>{
+ const f=$('distLogo').files[0],d=current();if(!f||!d)return;
+ if(f.size>3e6){alert('Elegí una imagen de menos de 3 MB');return}
+ const reader=new FileReader();reader.onload=()=>{d.logo=reader.result;d.state='Borrador';stamp(d,'Actualizó logotipo original');persist();render()};reader.readAsDataURL(f)
+};
+function fullBackup(){
+ let models=[];try{models=JSON.parse(localStorage.getItem('tigre-admin-b45'))||[]}catch(e){}
+ return {version:'B47',exportedAt:new Date().toISOString(),models,distributors:dist}
+}
+$('distExport').onclick=()=>{
+ const blob=new Blob([JSON.stringify(fullBackup(),null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Tigre_Respaldo_Completo_B47.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+$('distImport').onchange=async()=>{
+ const f=$('distImport').files[0];if(!f)return;
+ try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.distributors)||!Array.isArray(obj.models))throw Error('Formato incompatible');
+ if(!confirm('¿Reemplazar todos los borradores locales de maquinaria y distribuidores por este respaldo?'))return;
+ dist=obj.distributors;localStorage.setItem('tigre-admin-b45',JSON.stringify(obj.models));sel=dist[0]?.id||null;persist();render();
+ alert('Respaldo importado. Si el módulo Maquinaria estaba abierto, recargá la página para ver sus cambios.');
+ }catch(e){alert('No se pudo importar: '+e.message)}
+};
+$('tabMach').onclick=()=>{$('machineryPanel').style.display='grid';$('distributorsPanel').style.display='none';$('tabMach').classList.add('active');$('tabDist').classList.remove('active')};
+$('tabDist').onclick=()=>{$('machineryPanel').style.display='none';$('distributorsPanel').style.display='grid';$('tabDist').classList.add('active');$('tabMach').classList.remove('active')};
+render();
+if(location.hash==='#distribuidores'){$('tabDist').click()}
+window.addEventListener('hashchange',()=>{if(location.hash==='#distribuidores')$('tabDist').click();else if(location.hash==='#maquinaria')$('tabMach').click()});
+})();
+</script>
+</body></html>
