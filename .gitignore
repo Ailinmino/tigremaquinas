@@ -6,3 +6,6 @@
 privado/
 *.pem
 *.key
+
+# Configuración privada de base de datos
+/config/database.local.php
