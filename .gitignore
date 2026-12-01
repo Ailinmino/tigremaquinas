@@ -1,0 +1,8 @@
+# Seguridad y credenciales
+.htpasswd
+.htpasswd.*
+.env
+.env.*
+privado/
+*.pem
+*.key
