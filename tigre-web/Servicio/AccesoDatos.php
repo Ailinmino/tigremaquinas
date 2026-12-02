@@ -35,7 +35,7 @@ class AccesoDatos
         );
     }
     
-    //escritura de colsultas
+    
     public function setConsulta(string $consulta): void
     {
         if ($this->lector !== null) {
@@ -43,11 +43,11 @@ class AccesoDatos
             $this->lector = null;
         }
 
-        $this->parametros = [];
+        $this->limpiarParametros();
         $this->comando = $this->conexion->prepare($consulta);
     }
 
-    //lectura de archivo
+    
     public function ejecutarLectura(): void
     {
         $this->comando->execute($this->parametros);
@@ -88,7 +88,7 @@ class AccesoDatos
     {
         $this->lector = null;
         $this->comando = null;
-        $this->parametros = [];
+        $this->limpiarParametros();
         $this->conexion = null;
     }
 
