@@ -1,0 +1,12 @@
+# Credenciales de acceso
+.htpasswd
+.htpasswd.*
+.env
+.env.*
+*.pem
+*.key
+privado/
+
+# Configuracion privada de base de datos
+/config/database.local.php
+/Servicio/database.local.php
