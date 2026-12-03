@@ -2,12 +2,16 @@
 
 namespace Dominio;
 
+require_once __DIR__ . '/Enum/EstadoPublicacion.php';
+
+use Dominio\Enum\EstadoPublicacion;
+
 class Repuesto
 {
     private int $IDrepuesto;
     private string $Repuesto;
     private string $Descripcion;
-    private int $Estado;
+    private EstadoPublicacion $Estado;
 
     //GET-SET ID REPUESTO
     public function getIDrepuesto():int
@@ -40,11 +44,11 @@ class Repuesto
     }
 
     //GET-SET ESTADO
-    public function getEstado():int
+    public function getEstado():EstadoPublicacion
     {
         return $this->Estado;
     }    
-    public function setEstado(int $Estado):void
+    public function setEstado(EstadoPublicacion $Estado):void
     {
         $this->Estado = $Estado;
     }

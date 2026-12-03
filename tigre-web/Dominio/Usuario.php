@@ -2,13 +2,17 @@
 
 namespace Dominio;
 
+require_once __DIR__ . '/Enum/RolUsuario.php';
+
+use Dominio\Enum\RolUsuario;
+
 class Usuario
 {
      private int $IDusuario;
      private string $NombreUsuario;
      private string $EmailUsuario;
      private string $PasswordHash;
-     private int $Rol;
+     private RolUsuario $Rol;
      private bool $Estado;
      private ?\DateTime $UltimoAcceso = null;
 
@@ -53,11 +57,12 @@ class Usuario
     }
 
     //GET-SET ROL
-    public function getRol():int
+    public function getRol():RolUsuario
     {
         return $this->Rol;
     }
-    public function setRol(int $Rol):void
+    
+    public function setRol(RolUsuario $Rol):void
     {
         $this->Rol = $Rol;
     }

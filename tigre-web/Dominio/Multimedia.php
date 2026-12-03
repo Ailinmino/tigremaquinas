@@ -2,13 +2,17 @@
 
 namespace Dominio;
 
+require_once __DIR__ . '/Enum/TipoMultimedia.php';
+
+use Dominio\Enum\TipoMultimedia;
+
 class Multimedia
 {
     private int $IDmultimedia;
     private string $URL;
-    private int $Tipo;
+    private TipoMultimedia $Tipo;
     private ?string $Descripcion = null;
-    private bool $Estado;
+    private bool $Estado; //1-Activo | 0-Inactivo
 
     //GET-SET ID MULTIMEDIA
     public function getIDmultimedia():int
@@ -31,11 +35,11 @@ class Multimedia
     }
 
     //GET-SET TIPO
-    public function getTipo():int
+    public function getTipo():TipoMultimedia
     {
         return $this->Tipo;
     }
-    public function setTipo(int $Tipo):void
+    public function setTipo(TipoMultimedia $Tipo):void
     {
         $this->Tipo = $Tipo;
     }

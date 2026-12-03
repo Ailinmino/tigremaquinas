@@ -2,14 +2,20 @@
 
 namespace Dominio;
 
+require_once __DIR__ . '/Enum/EstadoAuditoria.php';
+require_once __DIR__ . '/Enum/AccionAuditoria.php';
+
+use Dominio\Enum\EstadoAuditoria;
+use Dominio\Enum\AccionAuditoria;
+
 class Auditoria
 {
     private int $IDauditoria;
     private Usuario $Usuario;
     private string $Entidad;
     private int $IDentidad;
-    private int $Accion;
-    private int $Estado;
+    private AccionAuditoria $Accion;
+    private EstadoAuditoria $Estado;
     private ?string $Comentario = null;
     private \DateTime $Fecha;
     private ?Usuario $Admin = null;
@@ -58,21 +64,21 @@ class Auditoria
     }
     
     //GET-SET ACCION
-    public function getAccion():int
+    public function getAccion():AccionAuditoria
     {
         return $this->Accion;
     }
-    public function setAccion(int $Accion):void
+    public function setAccion(AccionAuditoria $Accion):void
     {
         $this->Accion = $Accion;
     }
 
     //GET-SET ESTADO
-    public function getEstado():int
+    public function getEstado():EstadoAuditoria
     {
         return $this->Estado;
     }
-    public function setEstado(int $Estado):void
+    public function setEstado(EstadoAuditoria $Estado):void
     {
         $this->Estado = $Estado;
     }
